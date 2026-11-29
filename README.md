@@ -351,7 +351,11 @@ bateria, em troca de espessura, peso e do corte automático. **Decisão em abert
 
 ### Conector de carga USB-C dedicado
 
-Uma **porta USB-C só para carga**, separada da porta de dados, para o usuário não confundir:
+Uma **porta USB-C só para carga**, separada da porta de dados, para o usuário não confundir.
+Decidido em 29/11/2026 para a placa de energia de uma face: uma plaquinha USB-C pronta, só de
+energia, presa na carcaça e ligada por 2 fios ao J3 da [placa de energia](hardware/placa-energia/README.md)
+(o USB-C tem pads de 0,5 mm, que não saem na corrosão caseira). Ela alimenta só o carregador; a
+carga não passa pela DevKitC, cujos dois USB-C ficam para dados e gravação.
 
 - **Só energia.** Os pinos de dados (D+/D−) ficam desligados nessa porta; ela entra no circuito
   de carga.
@@ -361,7 +365,8 @@ Uma **porta USB-C só para carga**, separada da porta de dados, para o usuário 
   CI de carga que negocie com o carregador).
 - **A cor fica na carcaça, não no conector** (não há USB-C com isolador colorido à venda):
   moldura/anel colorido em volta da porta impresso em 3D, ícone ⚡ em relevo e o LED de carga
-  ao lado. A porta de dados fica em outra posição/cor.
+  ao lado. A porta de dados fica em outra posição/cor. A placa de energia do v1 não tem LED de
+  carga: o estado aparece na tela (`CHG_STAT`) só com o aparelho ligado (pendência no README dela).
 
 ---
 

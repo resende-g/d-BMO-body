@@ -9,7 +9,7 @@ fabrica placas de até 70 × 70 mm (laser + percloreto, uma face; trilha de 0,8 
 | Placa-base (CPU) | [`placa-principal/`](placa-principal/README.md) | 64 × 53 mm | 0 | DevKitC com cada pino em barras de pinos (3 cópias em cima, 2 embaixo), barra de 3V3 e de GND |
 | Botões da esquerda | [`placa-botoes-esquerda/`](placa-botoes-esquerda/README.md) | 52 × 64 mm | 4 | Cruz, Select/Start, MCP23017 (0x20), pull-ups do I²C, D1 e os fios do botão de energia, que fica na lateral |
 | Botões da direita | [`placa-botoes-direita/`](placa-botoes-direita/README.md) | 39,2 × 39,2 mm | 0 | A, B, X, Y |
-| Energia | [`placa-energia/`](placa-energia/README.md) | 60,1 × 39,8 mm | 5 (4 de verdade) | TP4056, trava liga/desliga, divisor da bateria |
+| Energia | [`placa-energia/`](placa-energia/README.md) | 60,1 × 39,8 mm | 4 | TP4056 (carga pela USB-C própria, no J3), trava liga/desliga, divisor da bateria |
 
 Sem placa própria, presos na caixa e ligados por cabo à placa-base: tela MSP3218 (com o SD), CC1101,
 INMP441, MAX98357A (alto-falante no borne), IR RX, IR TX e PN532. O mapa de cada fio está na seção 4 de
@@ -34,7 +34,7 @@ pelo Tiago: trilha de 0,8 a 1 mm, margem de 2 a 3 mm; a isolação de 0,5 mm é 
 | Placa-base | 127, todas com 0,8 mm | 0,60 mm | 2,03 mm | 0 divergências (também contra `pins.h`) |
 | Botões da esquerda | 131; 0,8 mm menos `BTN_Y` (0,6 mm × 28,1 mm) e `GND` (0,4 mm × 1,4 mm) | 0,52 mm | 1,94 mm | 0 divergências |
 | Botões da direita | 29, todas com 0,8 mm | 0,52 mm | 2,15 mm | 0 divergências |
-| Energia | 123, com 0,6 mm e 38,9 mm de 0,45 mm (decisão do desenho, por causa do TP4056) | 0,52 mm | 2,50 mm | 0 divergências |
+| Energia | 147, com 0,6 mm e 26,7 mm de 0,45 mm (decisão do desenho, por causa do TP4056) | 0,52 mm | 2,04 mm | 0 divergências |
 
 ## Pendências que valem para mais de uma placa
 
