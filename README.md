@@ -1,7 +1,7 @@
 # d-BMO-body — hardware do d-BMO
 
 <p align="center">
-  <img src="docs/img/dbmo-body-render-v1.jpg" alt="Render do d-BMO-body: videogame portátil vertical prata com tela 4:3 e rosto em pixels vermelhos, D-pad e quatro botões de ação grafite lisos, dois analógicos, grade de alto-falante, cartucho encaixado no topo, antena SMA e LED de IR (render anterior à retirada dos analógicos, em 25/11/2026)" width="360">
+  <img src="docs/img/dbmo-body-render-v2-vistas.jpg" alt="Render do d-BMO-body em vistas de frente, laterais, topo e traseira: portátil vertical prata com tela 4:3 deitada e rosto em blocos de pixel vermelho, D-pad, quatro botões de ação grafite lisos em losango, botão de energia, select e start, grade de alto-falante no canto de baixo, dois USB-C numa lateral, fenda do cartucho fechada e antena SMA no topo, traseira com tampa da bateria, e o aparelho num suporte grafite" width="640">
   <br>
   <sub>Render conceitual do corpo (gerado por IA, não é arte final nem desenho cotado). As medidas reais saem do CAD.</sub>
 </p>
@@ -530,6 +530,15 @@ Depois de aprovado na tela, o desenho vira a tela ociosa do Bruce.
 - Topo: cartucho (centro), antena SMA e furo do mic. Antena do PN532 virada para fora sem metal atrás; LED + receptor IR na
   frente; grade do speaker no canto inferior; furo do mic no topo; 2× USB-C + botão de energia
   numa lateral. (O microSD não fica na lateral: fica dentro da porta traseira, ver acima.)
+- **Renders v2 (29/11/2026):** [vistas do aparelho pronto](docs/img/dbmo-body-render-v2-vistas.jpg) e
+  [vista explodida com as placas em módulos](docs/img/dbmo-body-render-v2-explodida.jpg), gerados por IA
+  a partir do layout das placas de 27/11 (`hardware/README.md`). São referência estética para a
+  carcaça, não desenho cotado. Divergências conhecidas: nas vistas, a carcaça saiu fina como um
+  celular (pela pilha de tela, DevKitC sobre barras de pinos, cabos e bateria, deve ter 3 cm ou
+  mais); na explodida, o CC1101 fica junto da ponta da antena do ESP32 (o projeto pede ~15 mm livres
+  em volta dela) e o alto-falante sai redondo (o 2030 é retangular). Os dois renders põem o botão de
+  energia **na frente**, onde a placa de botões da esquerda o coloca; o item "Topo" logo acima ainda
+  diz "numa lateral" (decisão pendente).
 - Detalhes mecânicos precisos (recorte de botões, heat-sets, bosses) saem do **CAD**
   (Fusion / Tinkercad / FreeCAD), não de gerador de imagem.
 

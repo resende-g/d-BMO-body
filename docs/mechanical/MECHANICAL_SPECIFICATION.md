@@ -486,7 +486,7 @@ Registradas para decisão do mantenedor. Este documento não as resolve, salvo o
 | I-7 | Placa da tela: 89,3 × 55,04 mm ("datasheet") e 88 × 54 mm (régua) `[R: Dimensões conhecidas]` | Os dois valores ficam `NOMINAL`; medir com paquímetro |
 | I-8 | `[R: Carcaça 3D]` põe "LED + receptor IR na frente"; o texto alternativo do render lista o LED de IR junto dos itens do topo | Decisão D-9 |
 | I-9 | A DevKitC oficial documentada pela Espressif tem duas portas **Micro-USB** `[F: ESPRESSIF_DEVKITC_GUIDE]`; o README fala em aberturas USB-C na v0 | Conferir o conector da placa em mãos. Se for USB-C, a placa não é a revisão documentada e o padrão de furos oficial precisa ser conferido na peça |
-| I-10 | `[M: §2, §2.1]` pede dois analógicos e gatilhos de ombro; a decisão de 2026-11-25 tira os dois da v1 (o Retro-Go fixado não lê eixo analógico nem L/R). O render `docs/img/dbmo-body-render-v1.jpg` é anterior à decisão e ainda os mostra | Vale a decisão de 2026-11-25 (RM-04 e RM-07 removidos). Corrigir na especificação do personagem |
+| I-10 | `[M: §2, §2.1]` pede dois analógicos e gatilhos de ombro; a decisão de 2026-11-25 tira os dois da v1 (o Retro-Go fixado não lê eixo analógico nem L/R). O render `docs/img/dbmo-body-render-v1.jpg` é anterior à decisão e ainda os mostra; os renders v2 (`dbmo-body-render-v2-vistas.jpg` e `dbmo-body-render-v2-explodida.jpg`, 2026-11-29) já vêm sem eles | Vale a decisão de 2026-11-25 (RM-04 e RM-07 removidos). Corrigir na especificação do personagem |
 
 ## 16. Condições para iniciar a modelagem da carcaça v0
 
