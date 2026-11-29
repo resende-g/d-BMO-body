@@ -58,7 +58,8 @@ Sem a placa de energia, o d-BMO funciona só pelo USB da DevKitC.
 
 Desde 2026-11-27 a CPU é uma placa-base com barras de pinos (`../placa-principal/README.md`, seção 4):
 cada via do J2 vai num fio Dupont até a coluna certa da placa-base, menos o `PWR_KEY`, que vai ao
-JE-5 da placa de botões da esquerda (o botão de energia e o D1 ficam lá).
+JE-5 da placa de botões da esquerda (o D1 e os fios do botão de energia, que fica na lateral da
+carcaça, ficam lá).
 
 | Pino | Net | Na placa de energia | Vai para |
 |---:|---|---|---|

@@ -399,7 +399,8 @@ botão redondo e os motores.
   4 botões tácteis sob as pontas; setas separadas viram tampas independentes. **Os símbolos
   △ ○ × □ coloridos vão contra a spec (botões monocromáticos) e são marca da Sony:** lixar e
   pintar de grafite, ou usar as tampas só como molde de medida e imprimir as próprias.
-- **Botão redondo "P3":** pode virar o botão de energia, com o topo lixado e liso.
+- **Botão redondo "P3":** pode virar o botão de energia, com o topo lixado e liso e pintado de
+  vermelho (o botão de energia é vermelho e fica na lateral desde 29/11/2026).
 - **Não servem:** a placa com as membranas, as borrachas condutivas, o mini-USB e a carcaça do
   controle. Os analógicos e os gatilhos ficam fora do v1.
 - **Extra:** os motores de vibração do controle podem servir para vibração no futuro
@@ -528,8 +529,8 @@ Depois de aprovado na tela, o desenho vira a tela ociosa do Bruce.
 - Demais parafusos de fechamento da carcaça também em **heat-set/standoff na traseira** (não na frente).
 - Ergonomia por chanfro/arredondamento das arestas inferiores, mantendo o corpo retangular.
 - Topo: cartucho (centro), antena SMA e furo do mic. Antena do PN532 virada para fora sem metal atrás; LED + receptor IR na
-  frente; grade do speaker no canto inferior; furo do mic no topo; 2× USB-C + botão de energia
-  numa lateral. (O microSD não fica na lateral: fica dentro da porta traseira, ver acima.)
+  frente; grade do speaker no canto inferior; furo do mic no topo; 2× USB-C e o botão de energia,
+  **vermelho**, na mesma lateral (decidido em 29/11/2026). (O microSD não fica na lateral: fica dentro da porta traseira, ver acima.)
 - **Renders v2 (29/11/2026):** [vistas do aparelho pronto](docs/img/dbmo-body-render-v2-vistas.jpg) e
   [vista explodida com as placas em módulos](docs/img/dbmo-body-render-v2-explodida.jpg), gerados por IA
   a partir do layout das placas de 27/11 (`hardware/README.md`). São referência estética para a
@@ -537,8 +538,7 @@ Depois de aprovado na tela, o desenho vira a tela ociosa do Bruce.
   celular (pela pilha de tela, DevKitC sobre barras de pinos, cabos e bateria, deve ter 3 cm ou
   mais); na explodida, o CC1101 fica junto da ponta da antena do ESP32 (o projeto pede ~15 mm livres
   em volta dela) e o alto-falante sai redondo (o 2030 é retangular). Os dois renders põem o botão de
-  energia **na frente**, onde a placa de botões da esquerda o coloca; o item "Topo" logo acima ainda
-  diz "numa lateral" (decisão pendente).
+  energia na frente; ele vai na lateral, vermelho (item "Topo", logo acima).
 - Detalhes mecânicos precisos (recorte de botões, heat-sets, bosses) saem do **CAD**
   (Fusion / Tinkercad / FreeCAD), não de gerador de imagem.
 

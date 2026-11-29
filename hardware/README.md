@@ -7,7 +7,7 @@ fabrica placas de até 70 × 70 mm (laser + percloreto, uma face; trilha de 0,8 
 | Placa | Pasta | Tamanho | Fios (jumpers) | O que leva |
 |---|---|---|---:|---|
 | Placa-base (CPU) | [`placa-principal/`](placa-principal/README.md) | 64 × 53 mm | 0 | DevKitC com cada pino em barras de pinos (3 cópias em cima, 2 embaixo), barra de 3V3 e de GND |
-| Botões da esquerda | [`placa-botoes-esquerda/`](placa-botoes-esquerda/README.md) | 52 × 64 mm | 4 | Cruz, Select/Start, energia, MCP23017 (0x20), pull-ups do I²C, D1 |
+| Botões da esquerda | [`placa-botoes-esquerda/`](placa-botoes-esquerda/README.md) | 52 × 64 mm | 4 | Cruz, Select/Start, MCP23017 (0x20), pull-ups do I²C, D1 e os fios do botão de energia, que fica na lateral |
 | Botões da direita | [`placa-botoes-direita/`](placa-botoes-direita/README.md) | 39,2 × 39,2 mm | 0 | A, B, X, Y |
 | Energia | [`placa-energia/`](placa-energia/README.md) | 60,1 × 39,8 mm | 5 (4 de verdade) | TP4056, trava liga/desliga, divisor da bateria |
 

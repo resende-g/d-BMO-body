@@ -10,7 +10,10 @@
 
 ## 1. O que leva
 
-- Cruz (SW1 ↑, SW2 ↓, SW3 ←, SW4 →, a 11 mm do centro), Select (SW9), Start (SW10) e energia (SW11).
+- Cruz (SW1 ↑, SW2 ↓, SW3 ←, SW4 →, a 11 mm do centro), Select (SW9) e Start (SW10).
+- A ligação do botão de energia (SW11): desde 2026-11-29 o botão é vermelho e fica na lateral da
+  carcaça, então o SW11 não é montado; dois fios saem dos furos dele (pino 1 = `PWR_KEY`, pino 4 =
+  `GND`) até o botão (seção 6, item 8).
 - **MCP23017** (U2, DIP-28, 0x20: A0–A2 no GND, RESET no 3V3) com C1 (100 nF) e os pull-ups do I²C
   (R1 no SDA, R2 no SCL, 4,7 kΩ). Recebe os 4 botões da placa da direita pelo JD.
 - **D1** (1N4148, anodo em `POWER_BTN`, catodo em `PWR_KEY`): o botão puxa `PWR_KEY` a GND, a
@@ -98,3 +101,4 @@ os 3 que sobram (o de `BTN_Y` e dois seguidos de `GND`) não cabem.
 | 5 | Regras do Tiago | **Fato:** trilha de 0,8 mm (menos o item 6), isolação mínima de 0,52 mm, cobre a 1,94 mm da borda no ponto mais perto. **Hipótese:** isolação de 0,5 mm basta para o laser dele | Primeira placa gravada |
 | 6 | Trilhas finas | **Fato:** `BTN_Y` com 0,6 mm por 28,1 mm, rente à borda esquerda da vista de cima (x = 2,3 mm, de y = 7,7 a 35,8 mm); a 0,8 mm a isolação até a trilha `BTN_A` cairia para 0,42 mm e a borda para 1,9 mm. `GND` com 0,4 mm por 1,4 mm junto do R2.2 (`+3V3`); a 0,8 mm a isolação cairia para 0,35 mm | Perguntar ao Tiago se 0,6 e 0,4 mm saem na corrosão dele; se não, rerrotear esses dois trechos (pode custar um fio) |
 | 7 | Fios | **Fato:** 4 fios (W1–W4, `fios.md`) | Soldar na montagem |
+| 8 | Botão de energia na lateral | **Decisão de 2026-11-29:** vermelho, na mesma lateral dos USB-C; o SW11 fica vazio e dois fios saem dos furos 1 (`PWR_KEY`) e 4 (`GND`). **Pendente:** o botão (táctil 6 × 6 num encaixe impresso, com tampa vermelha, ou botão momentâneo de painel vermelho) e o comprimento dos fios | Definir com a carcaça |
