@@ -40,8 +40,15 @@ def pads_do_gerber(gerber: str, lig: dict) -> tuple[list, tuple]:
     """Pads ligados [(ref, pino, x, y, forma, sx, sy)] em µm e o contorno (x1, y1, x2, y2) em µm."""
     z = zipfile.ZipFile(gerber)
     gko = z.read("Gerber_BoardOutlineLayer.GKO").decode()
-    xs = [int(v) / 100 for v in re.findall(r"X(-?\d+)", gko)] or [0.0]  # mm com 5 decimais -> µm
-    ys = [int(v) / 100 for v in re.findall(r"Y(-?\d+)", gko)] or [0.0]
+    # Só as coordenadas dos comandos D01/D02 (o "%FSLAX45Y45" do cabeçalho não é ponto), com a
+    # coordenada que falta herdada do ponto anterior. mm com 5 decimais -> µm.
+    x = y = 0.0
+    xs, ys = [], []
+    for m in re.finditer(r"(?:X(-?\d+))?(?:Y(-?\d+))?D0[12]\*", gko):
+        x, y = (int(m[1]) / 100 if m[1] else x), (int(m[2]) / 100 if m[2] else y)
+        xs.append(x)
+        ys.append(y)
+    xs, ys = xs or [0.0], ys or [0.0]
     fp = json.loads(z.read("FlyingProbeTesting.json"))
     f = fp["pins"]["fields"]
     pads, seen = [], set()
