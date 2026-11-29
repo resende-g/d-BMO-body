@@ -44,7 +44,9 @@ da face frontal; interior em Z < 0.
 
 Relações de ordem conhecidas: `0 < Y_STICK_TOP < Y_CTRL_TOP < BODY_H − TOP_BAND_H < BODY_H` e
 `−BODY_D < Z_PART < 0`. A tela ocupa a metade superior `[M: §2]`, o que situa `Y_CTRL_TOP` perto da
-metade de `BODY_H`; o valor não está definido.
+metade de `BODY_H`; o valor não está definido. **Desatualizado:** desde 2026-11-26 o corpo é
+horizontal, com a tela no centro e os controles dos lados; estas zonas precisam ser refeitas
+(inconsistência I-11 de [MECHANICAL_SPECIFICATION.md](MECHANICAL_SPECIFICATION.md)).
 
 ### 2.2 Tabela de zonas
 

@@ -125,12 +125,12 @@ há leitura deste documento, isso está marcado.
 
 | ID | Requisito | Fonte |
 |---|---|---|
-| RM-01 | Corpo vertical, retangular, de cantos arredondados e espessura perceptível | `[M: §2]`, `[R: Carcaça 3D]` |
-| RM-02 | Uma tela só, 4:3, grande, na metade superior, com moldura preta generosa | `[M: §2]`, `[R: Carcaça 3D]` |
-| RM-03 | Cruz direcional à esquerda e quatro botões de ação em losango à direita, abaixo da tela | `[M: §2]`, `[R: Carcaça 3D]` |
+| RM-01 | Corpo horizontal (deitado), retangular, de cantos arredondados e espessura perceptível. Até 2026-11-26 era vertical | `[R: Carcaça 3D]`; decisão de 2026-11-26 (ver inconsistência I-11) |
+| RM-02 | Uma tela só, 4:3, grande, no centro, com moldura preta generosa | `[R: Carcaça 3D]` (ver I-11) |
+| RM-03 | Cruz direcional à esquerda da tela e quatro botões de ação em losango à direita dela | `[R: Carcaça 3D]`, placas de botões de 2026-11-27 (ver I-11) |
 | RM-04 | Removido em 2026-11-25: v1 sem analógicos nem gatilhos. | — (ver inconsistência I-10) |
-| RM-05 | Botões pequenos de select e start no centro | `[M: §2]` ("centro inferior"), `[R: Carcaça 3D]` ("no centro") |
-| RM-06 | Grade de alto-falante na parte inferior da frente | `[M: §2]`, `[R: Carcaça 3D]` (ver inconsistência I-2) |
+| RM-05 | Botões pequenos de select e start abaixo da cruz, na placa de botões da esquerda | `[R: Carcaça 3D]` (ver I-11) |
+| RM-06 | Grade de alto-falante na frente, abaixo dos botões de ação | `[R: Carcaça 3D]` (ver inconsistências I-2 e I-11) |
 | RM-07 | Removido em 2026-11-25: v1 sem analógicos nem gatilhos. | — (ver inconsistência I-10) |
 | RM-08 | Sem membros. Em repouso, o aparelho fica num suporte inclinado grafite, separado | `[M: §2, §2.1]`, `[R: Carcaça 3D]` |
 | RM-09 | Sem teclado | `[R: Carcaça 3D]`, `[R: Versões do projeto]` |
@@ -487,6 +487,8 @@ Registradas para decisão do mantenedor. Este documento não as resolve, salvo o
 | I-8 | `[R: Carcaça 3D]` põe "LED + receptor IR na frente"; o texto alternativo do render lista o LED de IR junto dos itens do topo | Decisão D-9 |
 | I-9 | A DevKitC oficial documentada pela Espressif tem duas portas **Micro-USB** `[F: ESPRESSIF_DEVKITC_GUIDE]`; o README fala em aberturas USB-C na v0 | Conferir o conector da placa em mãos. Se for USB-C, a placa não é a revisão documentada e o padrão de furos oficial precisa ser conferido na peça |
 | I-10 | `[M: §2, §2.1]` pede dois analógicos e gatilhos de ombro; a decisão de 2026-11-25 tira os dois da v1 (o Retro-Go fixado não lê eixo analógico nem L/R). O render `docs/img/dbmo-body-render-v1.jpg` é anterior à decisão e ainda os mostra; os renders v2 (`dbmo-body-render-v2-vistas.jpg` e `dbmo-body-render-v2-explodida.jpg`, 2026-11-29) já vêm sem eles | Vale a decisão de 2026-11-25 (RM-04 e RM-07 removidos). Corrigir na especificação do personagem |
+| I-11 | `[M: §2]`, o README e as versões anteriores deste documento pedem corpo vertical, com a tela na metade de cima e os controles embaixo. Em 2026-11-26 o Gabriel pediu o formato horizontal (tela no meio, cartão SD saindo por cima, um IR em cada canto de cima, USB-C da DevKitC na lateral); isso ficou só no README da placa principal daquele dia (commit `c4930a8`) e se perdeu quando ele foi reescrito em 2026-11-27. As placas de botões da esquerda e da direita (2026-11-27) já são os dois lados da tela | Vale o horizontal (RM-01, RM-02, RM-03, RM-05 e RM-06 corrigidos em 2026-11-29). Falta: corrigir a especificação do personagem no repo d-BMO; refazer as zonas de [ASSEMBLY_LAYOUT.md](ASSEMBLY_LAYOUT.md), seção 2, que ainda são do formato vertical; os renders v2 são verticais |
+| I-12 | O pedido de 2026-11-26 tem o cartão SD da tela saindo por cima; RM-26 veda slot exposto por fora e o README põe o microSD dentro da tampa traseira | Pendente: decisão do Gabriel |
 
 ## 16. Condições para iniciar a modelagem da carcaça v0
 

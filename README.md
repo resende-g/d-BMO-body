@@ -3,7 +3,7 @@
 <p align="center">
   <img src="docs/img/dbmo-body-render-v2-vistas.jpg" alt="Render do d-BMO-body em vistas de frente, laterais, topo e traseira: portátil vertical prata com tela 4:3 deitada e rosto em blocos de pixel vermelho, D-pad, quatro botões de ação grafite lisos em losango, botão de energia, select e start, grade de alto-falante no canto de baixo, dois USB-C numa lateral, fenda do cartucho fechada e antena SMA no topo, traseira com tampa da bateria, e o aparelho num suporte grafite" width="640">
   <br>
-  <sub>Render conceitual do corpo (gerado por IA, não é arte final nem desenho cotado). As medidas reais saem do CAD.</sub>
+  <sub>Render conceitual do corpo (gerado por IA, não é arte final nem desenho cotado). Ainda mostra o formato vertical, descartado em 26/11/2026: o corpo é horizontal (ver Carcaça 3D). As medidas reais saem do CAD.</sub>
 </p>
 
 > Multitool portátil DIY de estudo de segurança da informação, estilo Flipper Zero, caseiro.
@@ -493,14 +493,15 @@ Depois de aprovado na tela, o desenho vira a tela ociosa do Bruce.
 
 ## Carcaça 3D
 
-- Corpo vertical de cantos arredondados, impresso em 3D (FDM), na paleta do d-BMO: **prata**
+- Corpo **horizontal** (deitado, decidido em 26/11/2026) de cantos arredondados, impresso em 3D (FDM), na paleta do d-BMO: **prata**
   no corpo, **grafite/preto** na moldura da tela, nos controles e nas junções, **vermelho**
   só no rosto e em acentos pequenos. **Sem membros:** em repouso, fica num **suporte
   inclinado grafite** separado.
-- **Layout:** tela no **topo** com moldura preta; abaixo, D-pad à esquerda e quatro botões de
-  ação em losango à direita (grafite ou prata, nunca coloridos); select/start no centro;
-  grade do speaker embaixo. Sem analógicos nem gatilhos de ombro (25/11/2026). **Sem teclado.**
-- **Uma tela só** (ILI9341) no topo, grande, para rosto + menu + status.
+- **Layout:** tela no **centro** com moldura preta; à esquerda dela, o D-pad com select/start
+  logo abaixo (placa de botões da esquerda); à direita, os quatro botões de ação em losango
+  (grafite ou prata, nunca coloridos, placa de botões da direita) e a grade do speaker abaixo
+  deles. Sem analógicos nem gatilhos de ombro (25/11/2026). **Sem teclado.**
+- **Uma tela só** (ILI9341) no centro, grande, para rosto + menu + status.
 - **Acabamento prata sem metal de verdade** na frente e atrás: PLA/PETG prata ou pintura. Corpo
   metálico bloqueia o NFC e atenua sub-GHz/WiFi. Isso descarta a opção de usinar o corpo em
   alumínio na JLCPCB, salvo com janelas plásticas sobre as antenas.
@@ -533,8 +534,8 @@ Depois de aprovado na tela, o desenho vira a tela ociosa do Bruce.
     Testar o encaixe hex num corpo de prova na impressão antes de fechar o design.
 - Demais parafusos de fechamento da carcaça também em **heat-set/standoff na traseira** (não na frente).
 - Ergonomia por chanfro/arredondamento das arestas inferiores, mantendo o corpo retangular.
-- Topo: cartucho (centro), antena SMA e furo do mic. Antena do PN532 virada para fora sem metal atrás; LED + receptor IR na
-  frente; grade do speaker no canto inferior; furo do mic no topo; 2× USB-C (dados, da DevKitC) e o
+- Topo: cartucho (centro), antena SMA e furo do mic. Antena do PN532 virada para fora sem metal atrás; um IR (LED ou
+  receptor) em cada canto de cima (26/11/2026); grade do speaker abaixo dos botões de ação; furo do mic no topo; 2× USB-C (dados, da DevKitC) e o
   botão de energia, **vermelho**, na mesma lateral; a USB-C só de carga na **base** (decididos em
   29/11/2026). (O microSD não fica na lateral: fica dentro da porta traseira, ver acima.)
 - **Renders v2 (29/11/2026):** [vistas do aparelho pronto](docs/img/dbmo-body-render-v2-vistas.jpg) e
@@ -544,7 +545,8 @@ Depois de aprovado na tela, o desenho vira a tela ociosa do Bruce.
   celular (pela pilha de tela, DevKitC sobre barras de pinos, cabos e bateria, deve ter 3 cm ou
   mais); na explodida, o CC1101 fica junto da ponta da antena do ESP32 (o projeto pede ~15 mm livres
   em volta dela) e o alto-falante sai redondo (o 2030 é retangular). Os dois renders põem o botão de
-  energia na frente; ele vai na lateral, vermelho (item "Topo", logo acima).
+  energia na frente; ele vai na lateral, vermelho (item "Topo", logo acima). **E os dois mostram o
+  corpo vertical**, descartado em 26/11/2026: valem só pela paleta e pelo acabamento.
 - Detalhes mecânicos precisos (recorte de botões, heat-sets, bosses) saem do **CAD**
   (Fusion / Tinkercad / FreeCAD), não de gerador de imagem.
 
