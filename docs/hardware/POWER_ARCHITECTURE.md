@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versão | 0.1 (2026-11-12) |
+| Versão | 0.2 (2026-11-30): seção 8, módulos prontos avaliados |
 | Estado | **Proposta com decisões em aberto.** Não existe esquemático, nenhum CI foi escolhido e nada foi montado |
 | Evidências | [`sources/ESP32-S3.md`](sources/ESP32-S3.md), [`sources/PERIPHERALS.md`](sources/PERIPHERALS.md), `README.md` ("Alimentação", "Riscos da bateria") |
 
@@ -69,7 +69,7 @@ provavelmente desnecessário" é coerente com as faixas acima.
 | # | Decisão | O que se sabe | O que falta |
 |---:|---|---|---|
 | 1 | CI de carga | O README pede power-path e entrada de NTC e cita candidatos (BQ24074, BQ25895/BQ25601, MCP73871) | Nenhum datasheet foi aberto. Corrente de carga, sinais de estado, dissipação |
-| 2 | Proteção da célula | Célula com PCM e NTC; proteção adicional na PCB | Escolha do CI; limiares de subtensão e sobrecorrente |
+| 2 | Proteção da célula | Célula com PCM e NTC; proteção adicional na PCB | Escolha do CI; limiares de subtensão e sobrecorrente. Candidato pronto: BMS 1S (seção 8.2) |
 | 3 | Regulador de 3,3 V | Precisa de ≥ 500 mA só para o ESP32-S3, mais as cargas da seção 3. Com célula de 3,0 V a 4,2 V, a saída de 3,3 V fica no meio da faixa: o README recomenda buck-boost | Escolha do CI; corrente de pico real (rádio transmitindo); corrente em repouso |
 | 4 | Trava de alimentação | Botão liga; firmware segura (`POWER_HOLD`) e solta | Topologia. Interage com o risco do GPIO 0 ([`GPIO_MAP.md`](GPIO_MAP.md), risco 1) e com o GPIO 48 não ser de RTC |
 | 5 | Desligar cortando a energia ou em deep sleep | Deep sleep medido pela Espressif: 6,8 a 8,14 µA só no módulo (S3-PWR-14, S3-PWR-15), quase toda a meta de 10 µA | Corrente dos demais blocos desligados; se os straps são relidos ao acordar (S3-STRAP-21) |
@@ -115,3 +115,66 @@ alimentar a placa são mutuamente exclusivas (DKC-13): **não alimentar pelo pin
 USB conectado**. O modelo e a corrente do LDO da placa não foram verificados (DKC-12), o
 que limita quantos periféricos podem ser ligados ao 3V3 da placa ao mesmo tempo
 ([`POWER_BUDGET.md`](POWER_BUDGET.md)).
+
+## 8. Módulos prontos avaliados (2026-11-30)
+
+Dois anúncios do AliExpress indicados pelo Tiago Batista e lidos em 2026-11-30. A avaliação
+saiu só do anúncio: nenhum datasheet foi aberto e nenhuma peça foi medida. O chip do módulo da
+seção 8.1 não aparece legível em nenhuma foto.
+
+### 8.1 Módulo de power bank 22,5 W (item 1005008151733979)
+
+| Item | Anúncio | Para o d-BMO |
+|---|---|---|
+| Célula | 1S, 3,7 V (cheia em 4,2 V), NTC num fio | Tem entrada de NTC |
+| Tamanho | 33 × 28 mm, 6 mm de espessura (8,5 mm com display) | Cabe no limite de 70 × 70 mm do Tiago |
+| Portas | USB-C de entrada e saída; USB-A só de saída (variação "A C") | O d-BMO se alimenta pela USB-A, que fica em 5 V porque ele não negocia carga rápida. A USB-C fica para a carga |
+| Saída | 5 V regulado; PD/QC até 22,5 W | Vai para o pino 5V da DevKitC; o 3,3 V continua saindo do regulador dela |
+| Botão S1 | Um toque liga a saída, dois toques desligam | Vira o botão de energia |
+| Corrente de carga | "Até 5 A" | Ver risco 2 |
+| Preço | R$ 18,99 | — |
+
+Riscos e o que medir:
+
+1. **Corta a saída com carga leve.** O anúncio diz "detecção automática de carga leve": em deep
+   sleep, o módulo desliga os 5 V. Desligar passa a ser deep sleep seguido do corte, e o
+   `POWER_HOLD` e a trava (seção 6, linhas 1 e 3) deixam de ser usados. É a mesma troca da
+   alternativa do power bank externo no README.
+2. **Carga rápida numa célula sem datasheet.** Com carregador PD/QC, a corrente na célula pode
+   passar de 1C. Para a célula do AJ-C15 (≈ 3.000 mAh pela energia da etiqueta,
+   [`POWERBANK_AJ-C15.md`](POWERBANK_AJ-C15.md), seção 2), use só carregador de 5 V comum, e
+   mesmo assim a corrente não é configurável. O TP4056 da placa de energia carrega a ~490 mA.
+3. **Não tem power-path de verdade.** Ao ligar ou tirar o carregador, a saída pode piscar e
+   reiniciar o ESP32 por brownout. Medir.
+4. **Corrente com o aparelho desligado.** Hipótese: o chip em espera passa da meta de 10 µA.
+   Medir.
+5. **Sem sinal de carga para o `CHG_STAT`.** Um divisor no VBUS da USB-C dá "carregador
+   presente".
+6. **Ruído.** O indutor (2R2) deve ficar longe do CC1101 e da antena do PN532.
+
+Uso possível: substituir a placa de energia inteira, sem corrosão e sem os 4 fios. **Sem
+decisão.**
+
+### 8.2 BMS 1S 10 A (item 1005006064385669)
+
+A variação certa é **"1S BMS 10A 4.2V"**. O anúncio abre na 2S (8,4 V), que não protege uma
+célula só.
+
+| Item | Anúncio | Para o d-BMO |
+|---|---|---|
+| Sobrecarga | 4,23 a 4,28 V por célula | Acima dos 4,2 V do carregador: funciona como segunda camada |
+| Descarga excessiva | 2,72 a 2,88 V por célula | Abaixo dos limiares do firmware (3500/3300 mV): só age se o firmware falhar |
+| Corrente | 10 A | Protege contra curto, mas não protege os fios finos |
+| NTC | Citado numa avaliação de outra variação | Não confirmado no 1S |
+| Preço | R$ 6,99 | — |
+
+A tabela de parâmetros do anúncio é uma só para todas as variações (cita 25 A e 3S a 5S),
+então os limiares acima são **hipótese** para o 1S.
+
+- **Ligação:** B+ e B− na célula, P+ e P− no J1 da placa de energia (ou no B+ e B− do módulo da
+  seção 8.1). O corte é no negativo: o GND do aparelho passa a ser o P−, e nada mais liga no B−.
+- **Para que serve:** é a proteção 1S que falta à célula do AJ-C15, que saiu do power bank sem
+  PCM (registro de 2026-11-24 na branch `claude/dbmo-original-vs-ds-yp8ku9`, ainda não
+  mergeada). A placa de energia de 2026-11-27 não protege a célula: o TP4056 não corta
+  descarga nem curto. Sem essa proteção, a célula não deve ser ligada a carga nem a
+  carregador.
