@@ -374,7 +374,7 @@ Uma **porta USB-C só para carga**, separada da porta de dados, para o usuário 
   ambiente `bmo-v1-mcp` (ver [`firmware/bruce/README.md`](firmware/bruce/README.md)).
 - **Retro-Go**: alvo `dbmo-v1` em `firmware/retro-go/targets/` (tela ILI9341, SD e botões via
   MCP23017). A imagem completa (launcher e emuladores) compila no perfil de bancada e a CI a
-  publica como artefato; nunca rodou no hardware (ver
+  publica como artefato; rodou um jogo de Game Boy Color na bancada em 25/11/2026 (ver
   [`firmware/retro-go/README.md`](firmware/retro-go/README.md)).
 - **Display**: driver ILI9341 (tela única).
 - **I²C**: pull-ups 4,7k em SDA/SCL. Scan deve achar `0x24` (PN532).
