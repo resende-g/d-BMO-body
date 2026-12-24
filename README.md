@@ -1,9 +1,9 @@
 # d-BMO-body — hardware do d-BMO
 
 <p align="center">
-  <img src="docs/img/dbmo-body-render-v1.jpg" alt="Render do d-BMO-body: videogame portátil vertical prata com tela 4:3 e rosto em pixels vermelhos, D-pad e quatro botões de ação grafite lisos, dois analógicos, grade de alto-falante, cartucho encaixado no topo, antena SMA e LED de IR (render anterior à retirada dos analógicos, em 25/11/2026)" width="360">
+  <img src="docs/img/dbmo-body-v1.svg" alt="Ilustração do d-BMO-body v1: portátil vertical prata em vista frontal, com tela 4:3 e rosto em pixels vermelhos, cruz direcional, quatro botões de ação, select, start e grade de alto-falante" width="260">
   <br>
-  <sub>Render conceitual do corpo (gerado por IA, não é arte final nem desenho cotado). As medidas reais saem do CAD.</sub>
+  <sub>Ilustração do corpo v1, desenhada por código. Não é desenho cotado: as medidas reais saem do CAD.</sub>
 </p>
 
 > Multitool portátil DIY de estudo de segurança da informação, estilo Flipper Zero, caseiro.
@@ -72,11 +72,12 @@ soldar, entender barramentos e escrever firmware.
 
 **Bancada (25/11/2026):** ESP32-S3 DevKitC-1 N16R8 com o firmware próprio: tela ILI9341, 3 botões, menu, receptor de IR, CC1101 (identificação e recepção), microfone INMP441 e o SD da tela, com tela, CC1101 e SD dividindo o SPI. O Retro-Go rodou um jogo de Game Boy Color na mesma montagem. Registro em [`docs/testing/TESTING.md`](docs/testing/TESTING.md). **Plataforma confirmada em 02/11/2026: ESP32-S3 N16R8** (ver [Pinagem](#pinagem-esp32-s3-n16r8)).
 
-**Firmware próprio (12/11/2026):** além do Bruce e do Retro-Go, o repositório passou a ter um
+**Firmware próprio (25/11/2026):** além do Bruce e do Retro-Go, o repositório passou a ter um
 firmware próprio modular em `firmware/` (núcleo, rosto, controles, áudio, rádio, NFC,
-infravermelho, armazenamento, energia e cartuchos). Está **implementado e testado no computador**
-(538 testes automatizados, com simuladores dos chips) e **compila para o ESP32-S3** na CI; ainda
-**não foi gravado nem testado na placa**. Detalhes em [Firmware próprio](#firmware-próprio-do-d-bmo).
+infravermelho, armazenamento, energia e cartuchos). Tem **571 testes automatizados no computador**,
+com simuladores dos chips, **compila para o ESP32-S3** na CI e **roda na placa**: de 21 a
+25/11/2026 foram conferidos tela, botões, menu, recepção de infravermelho, CC1101 (identificação e
+recepção), microfone e SD. Faltam a transmissão de IR, o alto-falante e o sono profundo. Detalhes em [Firmware próprio](#firmware-próprio-do-d-bmo).
 
 ---
 
@@ -411,7 +412,7 @@ Um firmware por vez (como "cartuchos de software"):
 | Firmware | Uso |
 |---|---|
 | **Bruce** (C++) | multitool pronto (RF, NFC, IR, WiFi/BLE). Base do projeto. Build próprio do d-BMO (versão 1.16.1, tela ILI9341 + 3 botões + CC1101) em `firmware/bruce/`: o binário oficial da DevKitC não tem tela |
-| **Firmware próprio** (C++17) | firmware modular do d-BMO em `firmware/` (rosto, controles, áudio, rádio, NFC, IR, cartão, energia, cartuchos). Testado no computador; ainda não testado na placa. Ver [Firmware próprio](#firmware-próprio-do-d-bmo) |
+| **Firmware próprio** (C++17) | firmware modular do d-BMO em `firmware/` (rosto, controles, áudio, rádio, NFC, IR, cartão, energia, cartuchos). Testado no computador e, em parte, na placa. Ver [Firmware próprio](#firmware-próprio-do-d-bmo) |
 | **MicroPython** | escrever Python e testar cada módulo; interativo, ótimo pra aprender |
 | **Retro-Go** | jogos retrô. Roda bem NES, GB, GBC, Master System, Game Gear, PC Engine. SNES/Mega Drive lento/parcial. GBA não |
 | **Modo agente** (futuro) | Corpo remoto do assistente d-BMO ([`resende-g/d-BMO`](https://github.com/resende-g/d-BMO)): cliente autenticado da API local do BMO Brain pela rede privada (WiFi + NetBird), usando speaker, mic e tela; o rosto mostra o estado do Brain. Só firmware, sem hardware novo. RF, NFC e IR ficam fora do alcance do agente |
@@ -432,14 +433,15 @@ firmware/bruce/build.sh "" upload       # compila e grava pela USB
 
 ### Firmware próprio do d-BMO
 
-Firmware modular em C++17, escrito para este aparelho, em `firmware/` (estado em 12/11/2026):
+Firmware modular em C++17, escrito para este aparelho, em `firmware/` (estado em 25/11/2026):
 
 - **O que tem:** núcleo (inicialização ordenada, eventos, log, configuração, tratamento de
   falhas), rosto com 17 expressões, controles, áudio, rádio CC1101, NFC PN532, infravermelho,
   cartão, energia e sistema de cartuchos, mais um console serial.
-- **Como foi verificado:** 538 testes automatizados que rodam em qualquer computador, com
+- **Como foi verificado:** 571 testes automatizados que rodam em qualquer computador, com
   simuladores dos chips, e compilação para o ESP32-S3 na CI (perfis `dbmo-bench` e
-  `dbmo-target`). **Nada foi testado na placa ainda.**
+  `dbmo-target`). Na placa, só o que está em
+  [O que NÃO foi executado](docs/testing/TESTING.md#o-que-não-foi-executado) como executado.
 - **Padrões de segurança:** microfone, busca de NFC e toda transmissão (rádio e infravermelho)
   vêm desligados; não há jamming, cópia de credenciais, telemetria nem dependência de nuvem.
 
@@ -737,15 +739,17 @@ ser conferidos antes de congelar a PCB ou o CAD.
 - [ ] Validar o circuito de energia na bancada antes de fechar a PCB
 - [x] Alvo `dbmo-v1` do Retro-Go: launcher compila na CI
 - [x] Compilar os emuladores e a imagem completa do Retro-Go (perfil de bancada)
-- [ ] Gravar a imagem de bancada do Retro-Go e testar com a tela e os três botões
-- [ ] CC1101 na bancada (`teste_cc1101` e captura de 433 MHz no Bruce): faltam jumpers fêmea
+- [x] Gravar a imagem de bancada do Retro-Go e testar com a tela e os três botões (25/11/2026)
+- [x] CC1101 na bancada: identificação e recepção com o firmware próprio (21 a 25/11/2026)
+- [ ] Captura de 433 MHz no Bruce
 - [ ] NFC (PN532) lendo tag
-- [ ] IR TX/RX
-- [ ] Áudio (speaker) + mic
-- [x] Firmware próprio: 538 testes no computador e compilação para o ESP32-S3 na CI
-- [ ] Gravar e testar o firmware próprio na placa
-- [ ] Rosto animado na tela principal: 17 expressões em `firmware/rosto/`; falta testar na bancada e levar para o Bruce
-- [ ] Retro-Go rodando um jogo
+- [ ] IR: a recepção leu o controle em 22/11/2026, mas falhou em 25/11 (conferir o receptor); falta a transmissão
+- [x] Microfone gravando na bancada (25/11/2026)
+- [ ] Alto-falante
+- [x] Firmware próprio: 571 testes no computador e compilação para o ESP32-S3 na CI
+- [x] Gravar o firmware próprio na placa: tela, botões, menu, recepção de IR, CC1101, microfone e SD (21 a 25/11/2026)
+- [ ] Rosto animado na tela principal: 17 expressões em `firmware/rosto/`; já aparece na bancada com o firmware próprio, falta levar para o Bruce
+- [x] Retro-Go rodando um jogo (Game Boy Color, 25/11/2026)
 - [ ] Comprar o soquete DK920A-20M e medir a peça real (fenda, espessura aceita)
 - [ ] Projetar a PCB no EasyEDA (com carga/BMS/regulador/card edge) e cotar na JLCPCB
 - [ ] Fechar a especificação do cartucho (língua, anti-inversão) e o modelo único no EasyEDA
@@ -820,7 +824,7 @@ Copyright 2026 Gabriel Almeida Resende. Decidido em 02/11/2026, igual ao
 | Futuro alvo do Retro-Go | GPL-2.0, em pasta própria | O Retro-Go é GPL-2.0, incompatível com a Apache-2.0 no mesmo arquivo |
 
 **Fora das licenças:** o nome **d-BMO**, a forma por extenso **BE MORE DARK**, o logotipo, o
-personagem e as imagens de `docs/img/` (referências geradas por IA e conceitos dos cartuchos).
+personagem e as imagens de `docs/img/` (ilustração do corpo, rosto e conceitos dos cartuchos).
 Todos os direitos reservados. Até 02/11/2026, o código estava sob MIT e a documentação sob
 CC BY-NC 4.0; cópias feitas até essa data mantêm aquelas licenças.
 
