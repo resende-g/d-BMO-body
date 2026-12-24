@@ -76,8 +76,9 @@ soldar, entender barramentos e escrever firmware.
 firmware próprio modular em `firmware/` (núcleo, rosto, controles, áudio, rádio, NFC,
 infravermelho, armazenamento, energia e cartuchos). Tem **571 testes automatizados no computador**,
 com simuladores dos chips, **compila para o ESP32-S3** na CI e **roda na placa**: de 21 a
-25/11/2026 foram conferidos tela, botões, menu, recepção de infravermelho, CC1101 (identificação e
-recepção), microfone e SD. Faltam a transmissão de IR, o alto-falante e o sono profundo. Detalhes em [Firmware próprio](#firmware-próprio-do-d-bmo).
+25/11/2026 foram conferidos tela, botões, menu, CC1101 (identificação e recepção), microfone e SD.
+A recepção de infravermelho leu o controle em 21 e 22/11, mas falhou em 25/11, por causa ainda não
+verificada. Faltam a transmissão de IR, o alto-falante e o sono profundo. Detalhes em [Firmware próprio](#firmware-próprio-do-d-bmo).
 
 ---
 
@@ -747,7 +748,7 @@ ser conferidos antes de congelar a PCB ou o CAD.
 - [x] Microfone gravando na bancada (25/11/2026)
 - [ ] Alto-falante
 - [x] Firmware próprio: 571 testes no computador e compilação para o ESP32-S3 na CI
-- [x] Gravar o firmware próprio na placa: tela, botões, menu, recepção de IR, CC1101, microfone e SD (21 a 25/11/2026)
+- [x] Gravar o firmware próprio na placa: tela, botões, menu, CC1101, microfone e SD (21 a 25/11/2026)
 - [ ] Rosto animado na tela principal: 17 expressões em `firmware/rosto/`; já aparece na bancada com o firmware próprio, falta levar para o Bruce
 - [x] Retro-Go rodando um jogo (Game Boy Color, 25/11/2026)
 - [ ] Comprar o soquete DK920A-20M e medir a peça real (fenda, espessura aceita)
